@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedra, Papel e Cifra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Pedra, Papel e Cifra</h1>
+
+    <div class="topo">
+        <label>Nível:
+            <select id="nivel">
+                <option value="1">1 - César (chave dada)</option>
+                <option value="2">2 - César (chave escondida)</option>
+                <option value="3">3 - Vigenère (chave dada)</option>
+            </select>
+        </label>
+        <button id="novaPartida">Nova partida</button>
+        <span id="placar"></span>
+    </div>
+
+    <main>
+        <section class="coluna">
+            <h2>Você</h2>
+            <button class="mao" data-jogada="pedra" title="Pedra">✊</button>
+            <button class="mao" data-jogada="papel" title="Papel">✋</button>
+            <button class="mao" data-jogada="tesoura" title="Tesoura">✌️</button>
+        </section>
+
+        <section class="centro">
+            <div class="balao">
+                <small>O bot diz (criptografado):</small>
+                <div id="cifrado"></div>
+            </div>
+            <p class="legenda">Pedra ✊ · Papel ✋ · Corte ✌️ (Corte = tesoura)</p>
+            <p id="dica"></p>
+
+            <div class="decifrador">
+                <label>Decifrar com a chave:
+                    <input id="chave" autocomplete="off">
+                </label>
+                <div id="decifrado">—</div>
+            </div>
+
+            <p id="resultado"></p>
+            <button id="proximo" hidden>Próximo round</button>
+        </section>
+
+        <section class="coluna">
+            <h2>Bot</h2>
+            <div class="mao" data-bot="pedra">✊</div>
+            <div class="mao" data-bot="papel">✋</div>
+            <div class="mao" data-bot="tesoura">✌️</div>
+        </section>
+    </main>
+
+    <script src="cifras/cesar.js"></script>
+    <script src="cifras/vigenere.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
